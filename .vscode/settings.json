@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "unistd.h": "c",
+        "pokemon_client.h": "c",
+        "string.h": "c"
+    }
+}

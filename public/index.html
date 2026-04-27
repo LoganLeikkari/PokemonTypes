@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon Type Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">Pokemon Search Service</p>
+      <h1>Pokemon Type Filtering System.</h1>
+      <p class="hero-copy">
+        Search the dataset by Pokemon type, review the live session results, and export the current result set to CSV.
+      </p>
+      <div class="hero-meta" aria-label="Application highlights">
+        <span class="meta-pill">Live type filtering</span>
+        <span class="meta-pill">Session result tracking</span>
+        <span class="meta-pill">CSV export workflow</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel search-panel">
+        <h2>Search By Type</h2>
+        <form id="search-form" class="search-form">
+          <label for="type-select">Pokemon type</label>
+          <div class="search-row">
+            <select id="type-select" name="type" required>
+              <option value="">Loading types...</option>
+            </select>
+            <button type="submit">Search</button>
+          </div>
+        </form>
+        <p id="status-message" class="status-message">Loading available types...</p>
+      </div>
+
+      <div class="panel session-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Current Session Results</h2>
+            <p id="result-summary" class="panel-copy">No search has been run yet.</p>
+          </div>
+          <button id="save-button" type="button" class="secondary" disabled>Export CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Type 1</th>
+                <th>Type 2</th>
+                <th>Total</th>
+                <th>HP</th>
+                <th>Atk</th>
+                <th>Def</th>
+                <th>Sp. Atk</th>
+                <th>Sp. Def</th>
+                <th>Speed</th>
+                <th>Gen</th>
+                <th>Legendary</th>
+              </tr>
+            </thead>
+            <tbody id="results-body">
+              <tr>
+                <td colspan="13" class="empty-cell">Run a type search to populate the session results.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel files-panel">
+        <h2>Session Exports</h2>
+        <p class="panel-copy">All previously made files from this session will be tracked here</p>
+        <ul id="saved-files" class="saved-files">
+          <li>No files exported yet.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
